@@ -243,15 +243,14 @@
       return;
     }
     var lines = $$(".hero-title .line");
+    var targets = [".hero-lede", ".hero-cta", "#hero-form", ".meta-badges", ".scene-switcher", "#hero-stage", ".stage-hint"]
+      .filter(function (s) { return $(s); });
     gsap.set(lines, { opacity: 0, y: 30, rotateX: -35 });
-    gsap.set([".hero-lede", "#hero-form", ".meta-badges", ".scene-switcher", "#hero-stage", ".stage-hint"], { opacity: 0, y: 24 });
+    gsap.set(targets, { opacity: 0, y: 24 });
     var tl = gsap.timeline({ defaults: { ease: "power3.out" } });
     tl.to(lines, { opacity: 1, y: 0, rotateX: 0, duration: 0.9, stagger: 0.14 })
-      .to(".hero-lede", { opacity: 1, y: 0, duration: 0.7 }, "-=0.5")
-      .to("#hero-form", { opacity: 1, y: 0, duration: 0.7 }, "-=0.5")
-      .to([".meta-badges", ".scene-switcher"], { opacity: 1, y: 0, duration: 0.6, stagger: 0.1 }, "-=0.45")
-      .to("#hero-stage", { opacity: 1, y: 0, duration: 0.8 }, "-=0.4")
-      .to(".stage-hint", { opacity: 0.75, y: 0, duration: 0.5 }, "-=0.4");
+      .to(targets, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08 }, "-=0.5");
+    if ($(".stage-hint")) gsap.set(".stage-hint", { opacity: 0 });
   })();
 
   /* ============================ Tilt interaction ============================ */
@@ -289,11 +288,13 @@
     var progress = $("#stage-progress");
     if (!cards.length) return;
     var i = 0, timer = null;
+    var stage = $("#hero-stage");
+    var fmt = (stage && stage.dataset.stepFormat) || "STEP {n} / {total}";
     function show(n) {
       i = n;
       cards.forEach(function (c, k) { c.classList.toggle("is-active", k === n); });
       dots.forEach(function (d, k) { d.classList.toggle("is-active", k <= n); });
-      if (progress) progress.textContent = "STEP " + (n + 1) + " / " + cards.length;
+      if (progress) progress.textContent = fmt.replace("{n}", n + 1).replace("{total}", cards.length);
     }
     function start() {
       if (REDUCED) { show(1); return; }
@@ -303,7 +304,6 @@
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
     show(0);
     start();
-    var stage = $("#hero-stage");
     if (stage) {
       stage.addEventListener("pointerenter", stop);
       stage.addEventListener("pointerleave", start);
@@ -333,7 +333,7 @@
 
   /* ============================ Playbook tabs ============================ */
 
-  var DOC_PAGES = [
+  var DOC_PAGES = window.LUMEN_DOC_PAGES || [
     {
       label: "PAGE 03 · TASK INVENTORY FRAMEWORK",
       title: "The Task Inventory Framework",
