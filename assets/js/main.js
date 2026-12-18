@@ -431,6 +431,7 @@
   /* ============================ Email forms (validation + cooldown) ============================ */
 
   var COOLDOWN_MS = 60000;
+  var FORMSPREE_ENDPOINT = "https://formspree.io/f/meaklpwv";
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var cooldownKey = "lumen:cooldown";
 
@@ -480,10 +481,28 @@
         startCooldown();
         return;
       }
-      try { localStorage.setItem(cooldownKey, String(Date.now())); } catch (err) { /* storage unavailable */ }
-      say("CHECK YOUR INBOX — THE PLAYBOOK IS ON ITS WAY.", "success");
-      input.value = "";
-      startCooldown();
+      btn.disabled = true;
+      say("SENDING…", null);
+      fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: { "Accept": "application/json", "Content-Type": "application/json" },
+        body: JSON.stringify({ email: value, source: form.id })
+      }).then(function (res) {
+        if (!res.ok) {
+          return res.json().catch(function () { return null; }).then(function (data) {
+            var msg = data && data.errors && data.errors[0] && data.errors[0].message;
+            throw new Error(msg || "SUBMISSION FAILED. PLEASE TRY AGAIN.");
+          });
+        }
+        try { localStorage.setItem(cooldownKey, String(Date.now())); } catch (err) { /* storage unavailable */ }
+        say("CHECK YOUR INBOX — THE PLAYBOOK IS ON ITS WAY.", "success");
+        input.value = "";
+        startCooldown();
+      }).catch(function (err) {
+        say((err && err.message) || "SUBMISSION FAILED. PLEASE TRY AGAIN.", "error");
+        input.disabled = false;
+        btn.disabled = false;
+      });
     });
 
     input.addEventListener("input", function () {
