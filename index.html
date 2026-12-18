@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMEN — The AI Workflow Playbook</title>
+<meta name="description" content="Practical frameworks, real-world examples, and reusable prompts for knowledge workers designing automated and AI-assisted workflows.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E2432'/%3E%3Cpath d='M10 7v13h12v5H10z' fill='%23D8D0F7'/%3E%3C/svg%3E">
+</head>
+<body>
+<canvas id="backdrop" aria-hidden="true"></canvas>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="LUMEN home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1E2432"/><path d="M10 7v13h12v5H10z" fill="#D8D0F7"/></svg>
+      <span class="brand-word">LUMEN</span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a href="#workspace">Workspace</a>
+      <a href="#playbook-preview">Playbook Preview</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#faq">FAQ</a>
+      <a href="#glass-studio" data-open-studio>Glass Studio</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm" href="#download">Get the Playbook</a>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 1. HERO -->
+  <section class="hero" id="workspace">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow mono">THE AI WORKFLOW PLAYBOOK · 16 PAGES</p>
+        <h1 class="hero-title">
+          <span class="line">Complex workflows,</span>
+          <span class="line">made <em class="glass-word">luminous</em>.</span>
+        </h1>
+        <p class="hero-lede">Practical frameworks, real worked examples, and reusable prompts for knowledge workers designing automated and AI-assisted workflows — with human review gates at every critical step.</p>
+
+        <form class="email-form" id="hero-form" novalidate>
+          <label class="visually-hidden" for="hero-email">Work email</label>
+          <input class="email-input" id="hero-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required>
+          <button class="btn btn-primary" type="submit">Get the Playbook</button>
+          <p class="form-note mono" aria-live="polite"></p>
+        </form>
+
+        <ul class="meta-badges mono" aria-label="What's inside">
+          <li>PDF + Notion</li>
+          <li>42 frameworks</li>
+          <li>60+ prompts</li>
+          <li>Human-review gates</li>
+        </ul>
+      </div>
+
+      <div class="hero-stage-col">
+        <div class="scene-switcher" role="group" aria-label="Optical scene">
+          <span class="mono switcher-label">SCENE</span>
+          <div class="switcher-buttons" id="scene-switcher">
+            <button type="button" class="chip" data-preset="0" aria-pressed="true">Opal Ribbon</button>
+            <button type="button" class="chip" data-preset="1" aria-pressed="false">Frosted Fold</button>
+            <button type="button" class="chip" data-preset="2" aria-pressed="false">Liquid Lens</button>
+            <button type="button" class="chip" data-preset="3" aria-pressed="false">Glass Strata</button>
+            <button type="button" class="chip" data-preset="4" aria-pressed="false">Refractive Halo</button>
+            <button type="button" class="chip" data-preset="5" aria-pressed="false">Caustic Window</button>
+          </div>
+        </div>
+
+        <div class="tilt-stage" id="hero-stage" tabindex="0" aria-label="Interactive 2.5D workspace demonstration">
+          <div class="stage-inner glass-panel">
+            <div class="stage-head mono"><span>THE GLASS AI WORKSPACE</span><span id="stage-progress">STEP 1 / 4</span></div>
+            <div class="stage-track" id="stage-track">
+              <div class="stage-card" data-stage="0">
+                <span class="mono stage-count">01</span>
+                <h3>Input</h3>
+                <p>Inbox threads, meeting notes, and raw documents land in one intake queue.</p>
+              </div>
+              <div class="stage-card" data-stage="1">
+                <span class="mono stage-count">02</span>
+                <h3>AI Processing</h3>
+                <p>Structured prompts classify, summarize, and extract against explicit schemas.</p>
+              </div>
+              <div class="stage-card" data-stage="2">
+                <span class="mono stage-count">03</span>
+                <h3>Human Review</h3>
+                <p>A review gate surfaces low-confidence items before anything ships.</p>
+              </div>
+              <div class="stage-card" data-stage="3">
+                <span class="mono stage-count">04</span>
+                <h3>Structured Output</h3>
+                <p>Clean records flow to your tools — traceable, versioned, and audited.</p>
+              </div>
+            </div>
+            <div class="stage-flow mono" aria-hidden="true"><span class="flow-dot"></span><span class="flow-line"></span><span class="flow-dot"></span><span class="flow-line"></span><span class="flow-dot"></span><span class="flow-line"></span><span class="flow-dot"></span></div>
+          </div>
+        </div>
+        <p class="stage-hint mono">DRAG / HOVER TO TILT · SCENES REFRACT THE PAGE</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. TRUSTED BY -->
+  <section class="trusted" aria-label="Trusted by">
+    <div class="container">
+      <p class="mono trusted-label">STRUCTURED WORKFLOWS, IN DAILY USE AT</p>
+      <ul class="trusted-row">
+        <li>Northbeam</li><li>Arclight&nbsp;Co.</li><li>Fernwell</li><li>Opus&nbsp;Labs</li><li>Meridian</li><li>Halcyon</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. THE PROBLEM -->
+  <section class="section" id="problem">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow mono">THE PROBLEM</p>
+        <h2>Knowledge work is leaking through the cracks</h2>
+        <p class="section-lede">Four places where unstructured work quietly burns your week. Tap any card for the measured impact.</p>
+      </header>
+      <div class="grid-4 problem-grid">
+        <article class="card pain-card" data-detail>
+          <h3>Email triage</h3>
+          <p>Important requests drown among newsletters and threads.</p>
+          <div class="card-detail" hidden><p class="mono detail-stat">≈ 2.1 h / day</p><p>Manual sorting, re-reading, and forwarding — with no consistent routing rules and no record of what was decided.</p></div>
+        </article>
+        <article class="card pain-card" data-detail>
+          <h3>Meeting synthesis</h3>
+          <p>Decisions live in recordings nobody replays.</p>
+          <div class="card-detail" hidden><p class="mono detail-stat">≈ 4 h / week</p><p>Notes get retyped, action items scatter across tools, and the same context is re-explained to people who missed the call.</p></div>
+        </article>
+        <article class="card pain-card" data-detail>
+          <h3>Unstructured documents</h3>
+          <p>PDFs, scans, and contracts resist every template.</p>
+          <div class="card-detail" hidden><p class="mono detail-stat">≈ 35 min / doc</p><p>Copy-paste extraction into spreadsheets, inconsistent naming, and zero confidence that a field was read correctly.</p></div>
+        </article>
+        <article class="card pain-card" data-detail>
+          <h3>Fragmentation</h3>
+          <p>Every task needs five tools and its own ritual.</p>
+          <div class="card-detail" hidden><p class="mono detail-stat">≈ 9 tools / task</p><p>Context switches between chat, docs, sheets, and inboxes. Nothing is traceable end-to-end, so nothing improves.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. BENEFITS -->
+  <section class="section section-alt" id="benefits">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow mono">BENEFITS</p>
+        <h2>Three pillars, zero hype</h2>
+        <p class="section-lede">Every chapter is something you can run on Monday morning. Open a pillar to see a real scenario.</p>
+      </header>
+      <div class="grid-3">
+        <article class="card pillar" data-scenario>
+          <span class="mono pillar-index">P1</span>
+          <h3>Practical Frameworks</h3>
+          <p>42 step-by-step frameworks for mapping, designing, and gating AI-assisted workflows.</p>
+          <div class="card-detail" hidden>
+            <p class="mono">SCENARIO</p>
+            <p>A support lead maps 60 weekly tickets with the Task Inventory framework, finds 12 repeat patterns, and gates the 4 riskiest with human review — saving ~7 hours a week in the first month.</p>
+          </div>
+        </article>
+        <article class="card pillar" data-scenario>
+          <span class="mono pillar-index">P2</span>
+          <h3>Real Worked Examples</h3>
+          <p>End-to-end walkthroughs with the actual inputs, prompts, review gates, and outputs.</p>
+          <div class="card-detail" hidden>
+            <p class="mono">SCENARIO</p>
+            <p>Chapter 8 rebuilds an inbox triage workflow from a messy mailbox to a routed, logged queue — including the two prompts that failed and why the review gate caught them.</p>
+          </div>
+        </article>
+        <article class="card pillar" data-scenario>
+          <span class="mono pillar-index">P3</span>
+          <h3>Reusable Prompts</h3>
+          <p>A library of 60+ versioned prompts with schemas, edge cases, and failure notes.</p>
+          <div class="card-detail" hidden>
+            <p class="mono">SCENARIO</p>
+            <p>A researcher adapts the Briefing prompt v4 with her own source checklist, adds one review gate for citations, and cuts a 3-hour report to 40 minutes — with every claim still verified.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. INSIDE THE PLAYBOOK -->
+  <section class="section" id="playbook-preview">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow mono">INSIDE THE PLAYBOOK</p>
+        <h2>Flip through the pages</h2>
+        <p class="section-lede">A 16-page system, from task inventory to team rollout. Preview sample pages, then see the full outline.</p>
+      </header>
+      <div class="playbook-wrap">
+        <div class="doc-tabs" role="tablist" aria-label="Sample pages">
+          <button class="doc-tab is-active" role="tab" aria-selected="true" aria-controls="doc-panel" id="tab-0" data-tab="0">Frameworks</button>
+          <button class="doc-tab" role="tab" aria-selected="false" aria-controls="doc-panel" id="tab-1" data-tab="1">Worked Examples</button>
+          <button class="doc-tab" role="tab" aria-selected="false" aria-controls="doc-panel" id="tab-2" data-tab="2">Prompt Library</button>
+        </div>
+        <div class="doc-stack" id="doc-panel" role="tabpanel" aria-labelledby="tab-0" tabindex="0">
+          <div class="doc-card doc-behind doc-card-2" aria-hidden="true"></div>
+          <div class="doc-card doc-behind doc-card-1" aria-hidden="true"></div>
+          <div class="doc-card doc-front" id="doc-front">
+            <div class="doc-page" id="doc-page">
+              <p class="mono doc-page-label">PAGE 03 · TASK INVENTORY FRAMEWORK</p>
+              <h3 id="doc-title">The Task Inventory Framework</h3>
+              <p id="doc-body">List every recurring knowledge task. Score each on volume, variance, and risk of error. Tasks with high volume, low variance, and bounded risk are your first automation candidates.</p>
+              <ul class="doc-bullets" id="doc-bullets">
+                <li>Score volume × variance × risk</li>
+                <li>Mark the human review gate</li>
+                <li>Define the output schema first</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-ghost" id="open-outline" type="button">View full 16-page outline</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. HOW IT WORKS -->
+  <section class="section section-alt" id="how-it-works">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow mono">HOW IT WORKS</p>
+        <h2>Three steps. Then you refine.</h2>
+      </header>
+      <ol class="steps">
+        <li class="step">
+          <span class="mono step-count">01</span>
+          <h3>Identify Tasks</h3>
+          <p>Inventory your recurring knowledge work and score it by volume, variance, and risk. Pick the two or three tasks worth automating first.</p>
+        </li>
+        <li class="step">
+          <span class="mono step-count">02</span>
+          <h3>Design the Workflow</h3>
+          <p>Map inputs, AI steps, and structured outputs — and place human review gates wherever confidence drops or stakes rise.</p>
+        </li>
+        <li class="step">
+          <span class="mono step-count">03</span>
+          <h3>Run &amp; Refine</h3>
+          <p>Run it weekly, log failures, tighten prompts and gates. Your workflow gets versioned like code, not improvised like a habit.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 7. PRACTICAL CREDIBILITY -->
+  <section class="section" id="credibility">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow mono">PRACTICAL CREDIBILITY</p>
+        <h2>Built to be trusted, not to impress</h2>
+      </header>
+      <div class="cred-grid">
+        <div class="table-wrap glass-panel">
+          <table class="compare-table">
+            <caption class="visually-hidden">LUMEN compared to typical AI guides</caption>
+            <thead><tr><th scope="col">&nbsp;</th><th scope="col">LUMEN</th><th scope="col">Typical AI guide</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Human review gates</th><td class="yes">Every workflow</td><td class="no">Rarely mentioned</td></tr>
+              <tr><th scope="row">Worked examples</th><td class="yes">8 end-to-end</td><td class="no">Screenshots only</td></tr>
+              <tr><th scope="row">Reusable prompts</th><td class="yes">60+, versioned</td><td class="no">One-off snippets</td></tr>
+              <tr><th scope="row">Failure notes</th><td class="yes">Documented</td><td class="no">Omitted</td></tr>
+              <tr><th scope="row">Security &amp; data boundaries</th><td class="yes">Dedicated chapter</td><td class="no">Afterthought</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="method-pillars">
+          <article class="method-pillar"><h3>Reliability</h3><p>Every claim in the playbook traces to a run we actually executed, with logs and failure notes included.</p></article>
+          <article class="method-pillar"><h3>Security</h3><p>Chapter 14 defines data boundaries, redaction patterns, and what should never reach a model.</p></article>
+          <article class="method-pillar"><h3>Human-in-the-loop</h3><p>Review gates are a design requirement, not a suggestion — confidence thresholds are stated per workflow.</p></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FAQ -->
+  <section class="section section-alt" id="faq">
+    <div class="container container-narrow">
+      <header class="section-head">
+        <p class="eyebrow mono">FAQ</p>
+        <h2>Straight answers</h2>
+      </header>
+      <div class="faq-list" id="faq-list">
+        <div class="faq-item">
+          <h3><button class="faq-q" aria-expanded="false" aria-controls="faq-a-0" id="faq-q-0">What formats does the playbook come in?<span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-a-0" role="region" aria-labelledby="faq-q-0" hidden><p>A typeset PDF for reading and a Notion workspace with all 60+ prompts ready to copy. Both are included in the single download.</p></div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-q" aria-expanded="false" aria-controls="faq-a-1" id="faq-q-1">Do I need technical or AI experience?<span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-a-1" role="region" aria-labelledby="faq-q-1" hidden><p>No. The playbook assumes you know your own work, not how to code. Every workflow can be run with any mainstream AI assistant plus a spreadsheet.</p></div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-q" aria-expanded="false" aria-controls="faq-a-2" id="faq-q-2">How do you handle privacy and my data?<span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-a-2" role="region" aria-labelledby="faq-q-2" hidden><p>We only use your email to deliver the playbook and critical updates. Chapter 14 covers the data boundaries you should set for your own workflows — what to redact, and what should never leave your systems.</p></div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-q" aria-expanded="false" aria-controls="faq-a-3" id="faq-q-3">Can I roll this out to my team?<span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-a-3" role="region" aria-labelledby="faq-q-3" hidden><p>Yes — Chapter 15 is a team rollout guide: a two-week pilot, review-gate training, and a shared prompt library with ownership and versioning.</p></div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-q" aria-expanded="false" aria-controls="faq-a-4" id="faq-q-4">Will it be updated as AI changes?<span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-a-4" role="region" aria-labelledby="faq-q-4" hidden><p>Yes. Frameworks are model-agnostic and updated quarterly. Buyers get every revision of the PDF and the prompt library at no extra cost.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FINAL CTA -->
+  <section class="section final-cta" id="download">
+    <div class="container container-narrow">
+      <div class="cta-card glass-panel">
+        <p class="eyebrow mono">READY WHEN YOU ARE</p>
+        <h2>Start making your work luminous</h2>
+        <p>16 pages. 42 frameworks. 60+ prompts. Every review gate you need — and none of the hype.</p>
+        <form class="email-form" id="cta-form" novalidate>
+          <label class="visually-hidden" for="cta-email">Work email</label>
+          <input class="email-input" id="cta-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required>
+          <button class="btn btn-primary" type="submit">Download the Playbook</button>
+          <p class="form-note mono" aria-live="polite"></p>
+        </form>
+        <p class="cta-fineprint mono">NO SPAM · QUARTERLY UPDATES · UNSUBSCRIBE ANYTIME</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 10. FOOTER -->
+<footer class="site-footer">
+  <canvas id="relief" aria-hidden="true"></canvas>
+  <div class="container footer-inner">
+    <div class="footer-links">
+      <div>
+        <p class="mono footer-label">PLAYBOOK</p>
+        <a href="#download">Get the Playbook</a>
+        <a href="#playbook-preview">Preview pages</a>
+        <a href="#how-it-works">How it works</a>
+      </div>
+      <div>
+        <p class="mono footer-label">SECTIONS</p>
+        <a href="#workspace">Workspace</a>
+        <a href="#problem">The Problem</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div>
+        <p class="mono footer-label">STUDIO</p>
+        <a href="#glass-studio" data-open-studio>Glass Studio</a>
+        <p class="footer-note mono">?studio=1 — tune the optics</p>
+      </div>
+    </div>
+    <p class="footer-wordmark" aria-hidden="true">LUMEN</p>
+    <p class="footer-legal mono">© 2025 LUMEN — THE AI WORKFLOW PLAYBOOK · HUMAN REVIEW GATES INCLUDED</p>
+  </div>
+</footer>
+
+<!-- 16-page outline modal -->
+<div class="modal" id="outline-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-panel glass-panel">
+    <button class="modal-close" data-close-modal aria-label="Close outline">×</button>
+    <p class="eyebrow mono">THE FULL SYSTEM</p>
+    <h2 id="modal-title">16-page outline</h2>
+    <ol class="outline-list mono">
+      <li>Start Here — how to use this playbook</li>
+      <li>Mapping your knowledge work</li>
+      <li>The Task Inventory Framework</li>
+      <li>Identifying automation candidates</li>
+      <li>Anatomy of a workflow</li>
+      <li>Designing with human review gates</li>
+      <li>Prompt patterns that hold up</li>
+      <li>Email triage — worked example</li>
+      <li>Meeting synthesis — worked example</li>
+      <li>Document processing — worked example</li>
+      <li>Research briefing — worked example</li>
+      <li>The reusable prompt library</li>
+      <li>Quality checklists &amp; red teams</li>
+      <li>Security, privacy &amp; data boundaries</li>
+      <li>Rolling out to your team</li>
+      <li>Measuring, refining &amp; versioning</li>
+    </ol>
+    <a class="btn btn-primary" href="#download" data-close-modal>Get the full playbook</a>
+  </div>
+</div>
+
+<!-- Glass Studio -->
+<div class="studio" id="studio" role="dialog" aria-modal="true" aria-label="Glass Studio" hidden>
+  <div class="studio-frame" id="studio-frame" data-aspect="fill">
+    <div class="studio-guides" id="studio-guides" hidden>
+      <span class="guide guide-center-v"></span><span class="guide guide-center-h"></span>
+      <span class="guide guide-safe"></span>
+    </div>
+  </div>
+  <aside class="studio-panel glass-panel">
+    <div class="studio-head"><h2 class="mono">GLASS STUDIO</h2><button class="studio-close" id="studio-close" aria-label="Close Glass Studio">×</button></div>
+    <div class="studio-group">
+      <p class="mono studio-label">OPTICAL PRESET</p>
+      <div class="switcher-buttons studio-presets" id="studio-presets">
+        <button type="button" class="chip" data-preset="0" aria-pressed="true">Opal Ribbon</button>
+        <button type="button" class="chip" data-preset="1" aria-pressed="false">Frosted Fold</button>
+        <button type="button" class="chip" data-preset="2" aria-pressed="false">Liquid Lens</button>
+        <button type="button" class="chip" data-preset="3" aria-pressed="false">Glass Strata</button>
+        <button type="button" class="chip" data-preset="4" aria-pressed="false">Refractive Halo</button>
+        <button type="button" class="chip" data-preset="5" aria-pressed="false">Caustic Window</button>
+      </div>
+    </div>
+    <div class="studio-group" id="studio-sliders">
+      <p class="mono studio-label">PARAMETERS</p>
+      <label class="slider-row mono">TINT<input type="range" id="s-tint" min="0" max="100" value="72"><output id="o-tint">72</output></label>
+      <label class="slider-row mono">DISPERSION<input type="range" id="s-disp" min="0" max="100" value="45"><output id="o-disp">45</output></label>
+      <label class="slider-row mono">WARP<input type="range" id="s-warp" min="0" max="100" value="55"><output id="o-warp">55</output></label>
+      <label class="slider-row mono">SPEED<input type="range" id="s-speed" min="0" max="100" value="35"><output id="o-speed">35</output></label>
+    </div>
+    <div class="studio-group">
+      <p class="mono studio-label">FRAMING</p>
+      <div class="studio-row">
+        <label class="mono"><input type="checkbox" id="studio-guides-toggle"> Safe areas</label>
+        <select class="mono" id="studio-aspect" aria-label="Aspect ratio">
+          <option value="fill">Fill viewport</option>
+          <option value="16:9">16 : 9</option>
+          <option value="9:16">9 : 16</option>
+          <option value="1:1">1 : 1</option>
+          <option value="4:5">4 : 5</option>
+        </select>
+      </div>
+    </div>
+    <div class="studio-group studio-actions">
+      <button class="btn btn-ghost btn-sm" id="studio-export" type="button">Copy code export</button>
+      <button class="btn btn-ghost btn-sm" id="studio-capture" type="button">Record clip (5s)</button>
+      <p class="form-note mono" id="studio-note" aria-live="polite"></p>
+    </div>
+  </aside>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
